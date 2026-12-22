@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prestige Store : Sacoche homme élégante</title><link rel="icon" href="images/logo.jpg">
+<style>
+:root{--noir:#171717;--marron:#6B4226;--dore:#C6A15B;--bg:#EFECE6;--txt:#222}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);padding:16px;min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
+.card{width:100%;max-width:460px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.shop{background:var(--noir);color:var(--dore);text-align:center;padding:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:14px}
+.img-wrap{width:100%;height:320px;background:linear-gradient(135deg,#e8e2db,#d6cdc2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.img-wrap:hover img{transform:scale(1.05)}
+.badge{position:absolute;top:14px;left:14px;background:#1e8e3e;color:#fff;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:20px;z-index:1}
+.content{padding:20px}
+h1{font-size:22px;line-height:1.25;margin-bottom:6px}
+.accroche{font-style:italic;color:var(--marron);margin-bottom:14px;font-size:15px}
+.colors-preview{display:flex;gap:10px;margin-bottom:16px}
+.chip{display:flex;align-items:center;gap:6px;font-size:13px;color:#444;background:#f3f0ec;padding:6px 12px;border-radius:20px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}.dot.noir{background:var(--noir)}.dot.marron{background:var(--marron)}
+.promo{background:#fff6e0;border:1.5px dashed var(--dore);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.promo b{color:#b3261e;font-size:13.5px}
+.price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+.price{font-size:28px;font-weight:800;color:var(--marron);animation:pulse 2s infinite}
+.old{text-decoration:line-through;color:#888;font-size:16px}.save{background:var(--marron);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.btn{width:100%;padding:16px;background:var(--marron);color:#fff;border:none;border-radius:12px;font-size:16.5px;font-weight:700;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.98)}.btn:hover{background:#57371c}.btn:disabled{opacity:.6}
+.detail{margin-top:24px;border-top:1px solid #eee;padding-top:18px;font-size:15px;line-height:1.65;color:#444}
+.detail h2{font-size:17px;color:var(--noir);margin:18px 0 6px}.detail h2:first-child{margin-top:0}
+.detail p{margin-bottom:10px}.detail ul{padding-left:20px;margin-bottom:10px}.detail li{margin-bottom:6px}
+.livraison{margin-top:18px;background:#f3f0ec;border-radius:12px;padding:14px;font-size:14.5px;line-height:1.6}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100;opacity:0;visibility:hidden;transition:.2s}
+.overlay.show{opacity:1;visibility:visible}
+.modal{width:100%;max-width:440px;background:#fff;border-radius:18px;padding:22px;max-height:92vh;overflow-y:auto;position:relative;transform:translateY(12px);transition:.2s}
+.overlay.show .modal{transform:translateY(0)}
+.close{position:absolute;top:14px;right:14px;background:#f0ece7;border:none;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#555}
+.modal h2{font-size:19px;margin-bottom:6px}
+label{display:block;font-size:13.5px;font-weight:600;color:#444;margin-bottom:6px;margin-top:14px}
+input,textarea{width:100%;padding:13px 14px;border:1.5px solid #ddd;border-radius:10px;font-size:15.5px;font-family:inherit;background:#faf9f8}
+input:focus,textarea:focus{outline:none;border-color:var(--marron);background:#fff}
+.row{display:flex;gap:12px}.row>div{flex:1}
+.total{background:#f7f4f0;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14.5px;line-height:1.6}.total b{color:var(--marron);font-size:17px}
+.send{margin-top:18px}
+#msg{margin-top:14px;font-weight:600;font-size:15px;line-height:1.5;animation:in .5s}#msg.err{color:#c0392b}
+@keyframes in{from{opacity:0;transform:scale(.96)}}
+footer{text-align:center;padding:18px;font-size:13px;color:#888}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.shop{background:#fff;border-bottom:3px solid var(--dore);padding:10px;text-align:center}.shop img{height:70px;width:auto;display:inline-block}
+.img-wrap{height:auto;aspect-ratio:4/5}.car{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.car img{flex:0 0 100%;scroll-snap-align:start}.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);transition:.3s}.dots i.on{background:#fff;width:22px;border-radius:5px}
+.detail h3{font-size:16px;margin:16px 0 6px;color:var(--noir)}.detail .ok{list-style:none;padding:0}.detail .ok li{padding-left:0}
+body{padding:0;display:block}
+.card{max-width:none;border-radius:0;box-shadow:none;overflow:visible}
+.content{padding:20px 5% 30px}
+@media(min-width:900px){.card{display:grid;grid-template-columns:1fr 1fr;align-items:start}.shop{grid-column:1/-1}
+.img-wrap{position:sticky;top:0;aspect-ratio:auto;height:100vh}.content{padding:40px 6% 50px}h1{font-size:30px}.price{font-size:34px}.detail{font-size:16.5px}}
+html{color-scheme:light}.card{background:var(--bg)}.livraison{background:#fff}
+.detail .lead{font-size:19px;font-weight:700;color:var(--marron)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.js .rv.vu{opacity:1;transform:none}
+.b{display:flex;gap:12px;background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border-left:4px solid var(--dore);box-shadow:0 2px 10px rgba(0,0,0,.05);transition:transform .25s,box-shadow .25s}
+.b:hover{transform:translateX(5px);box-shadow:0 6px 18px rgba(0,0,0,.09)}.b p{margin:2px 0 0}
+.coul{background:#fff;border-radius:16px;overflow:hidden;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.ph{aspect-ratio:4/3;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.coul:hover .ph img{transform:scale(1.07)}
+.tx{padding:14px 16px 18px}.tx h3{margin:0 0 4px;font-size:19px}.btn.mini{width:auto;padding:11px 20px;font-size:14.5px;margin-top:6px}
+.prixbox{background:var(--marron);color:#fff;border-radius:16px;padding:20px;margin:22px 0;text-align:center}.prixbox h2{color:#fff;margin:0 0 6px}.prixbox p{margin:0;color:#f3e7dc}
+.final{background:#fff;border-radius:16px;padding:20px;border:1.5px dashed var(--dore)}.final h2{margin-top:0}.sig{text-align:center;color:var(--marron);margin-top:14px}
+@media(min-width:700px){.couleurs{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+</style></head><body>
+<div class="card">
+<div class="shop"><img src="images/logo.jpg" alt="Prestige Store"></div>
+<div class="img-wrap"><span class="badge"> Livraison gratuite</span><div class="car" id="car"><img src="images/photo1.jpg" alt="Sacoche homme, photo 1"><img src="images/photo2.jpg" alt="Sacoche homme, photo 2" loading="lazy"><img src="images/photo3.jpg" alt="Sacoche homme, photo 3" loading="lazy"><img src="images/photo4.jpg" alt="Sacoche homme, photo 4" loading="lazy"></div><div class="dots" id="dots"></div></div>
+<div class="content">
+<h1> Sacoche Homme : affirmez votre style avec élégance</h1>
+<p class="accroche">L'élégance à portée de main </p>
+<div class="colors-preview"><span class="chip"><span class="dot noir"></span>Noir</span><span class="chip"><span class="dot marron"></span>Marron</span></div>
+<div class="promo"><b> Réduction valable aujourd'hui seulement</b>
+<div class="price-row"><span class="price">13 000 FCFA</span><span class="old">17 000 FCFA</span><span class="save">−4 000 FCFA</span></div></div>
+<button class="btn" id="openBtn">Commander</button>
+
+<div class="detail">
+<div class="rv"><p class="lead">Messieurs, votre style mérite ce qu'il y a de mieux !</p>
+<p>Vous recherchez une sacoche qui combine élégance, modernité et praticité ? Découvrez notre magnifique sacoche pour homme, un accessoire indispensable pour compléter vos tenues et vous accompagner dans toutes vos activités quotidiennes.</p>
+<p>Avec son design moderne et raffiné, cette sacoche apporte une véritable touche d'élégance à votre apparence. Que vous soyez en déplacement, au travail, en rendez-vous ou simplement en sortie, elle vous permet de garder vos effets personnels à portée de main tout en conservant un look soigné et distingué.</p></div>
+<h2 class="rv"> Pourquoi vous allez l'adopter ?</h2>
+<div class="benef"><div class="b rv"><span></span><div><b>Un design élégant et masculin</b><p>Son apparence soignée s'accorde facilement avec différents styles vestimentaires.</p></div></div><div class="b rv"><span></span><div><b>Un format pratique</b><p>Profitez d'un accessoire conçu pour vous accompagner dans vos déplacements quotidiens.</p></div></div><div class="b rv"><span></span><div><b>Des compartiments bien pensés</b><p>Ses différentes fermetures zippées vous permettent de mieux organiser et ranger vos effets personnels.</p></div></div><div class="b rv"><span></span><div><b>Un style polyvalent</b><p>Idéale pour vos sorties, vos rendez-vous professionnels, vos voyages et vos activités quotidiennes.</p></div></div><div class="b rv"><span></span><div><b>Un accessoire qui fait la différence</b><p>Ajoutez une touche de classe à votre apparence sans en faire trop.</p></div></div></div>
+<h2 class="rv"> Choisissez votre couleur préférée !</h2>
+<p class="rv">Deux couleurs sont disponibles pour s'adapter à vos goûts et à votre style :</p>
+<div class="couleurs">
+<div class="coul rv"><div class="ph"><img src="images/photo1.jpg" alt="Sacoche noire" loading="lazy"></div><div class="tx"><h3> Noir</h3><p>Sobre, classique et intemporel. Le choix idéal pour un style élégant en toute circonstance.</p><button type="button" class="btn mini" data-n="1" data-m="0">Commander en noir</button></div></div>
+<div class="coul rv"><div class="ph"><img src="images/photo2.jpg" alt="Sacoche marron" loading="lazy"></div><div class="tx"><h3> Marron</h3><p>Raffiné, moderne et distingué. Parfait pour apporter une touche de caractère à votre tenue.</p><button type="button" class="btn mini" data-n="0" data-m="1">Commander en marron</button></div></div>
+</div>
+<p class="rv">Vous pouvez mélanger les couleurs dans la même commande, par exemple 2 noires et 1 marron.</p>
+<div class="prixbox rv"><h2> Seulement 13 000 FCFA !</h2><p>Pas besoin de dépenser une fortune pour avoir du style et profiter d'un accessoire pratique au quotidien.</p></div>
+<div class="final rv"><h2> Ne laissez pas passer cette occasion !</h2>
+<p>Faites-vous plaisir ou offrez cette magnifique sacoche à un proche. C'est également une belle idée de cadeau pour un homme qui aime les accessoires élégants et pratiques.</p>
+<p> <b>Envie de commander ?</b> Touchez « Commander », indiquez vos quantités de NOIR et de MARRON, et nous vous appelons pour confirmer la livraison.</p>
+<p class="sig"><b>PRESTIGE STORE</b><br><i>L'élégance à portée de main. </i></p></div>
+</div>
+
+<div class="livraison"> <b>Livraison 100 % gratuite à Cotonou, Abomey-Calavi et leurs environs.</b><br> Paiement à la livraison.</div>
+</div></div>
+<footer>© Prestige Store</footer>
+
+<div class="overlay" id="overlay"><div class="modal">
+<button class="close" id="closeBtn" aria-label="Fermer">✕</button>
+<h2>Votre commande</h2>
+<form id="f">
+<label for="nom">Nom et prénom *</label><input id="nom" name="nom" required minlength="2" maxlength="100" placeholder="Ex : Koffi Adjamè">
+<label for="tel">Numéro de téléphone *</label><input id="tel" name="telephone" type="tel" required minlength="8" maxlength="20" placeholder="Ex : 46 27 94 24">
+<div class="row"><div><label for="ville">Ville *</label><input id="ville" name="ville" required maxlength="80" placeholder="Ex : Cotonou"></div>
+<div><label for="quartier">Quartier *</label><input id="quartier" name="quartier" required maxlength="80" placeholder="Ex : Akpakpa"></div></div>
+<div class="row"><div><label for="qn"><span class="dot noir"></span> Noires</label><input id="qn" data-v="Noir" type="number" min="0" max="50" value="1"></div>
+<div><label for="qm"><span class="dot marron"></span> Marron</label><input id="qm" data-v="Marron" type="number" min="0" max="50" value="0"></div></div>
+<label for="heure">Heure de livraison souhaitée *</label><input id="heure" name="heure_livraison" type="time" required>
+<label for="note">Précision (facultatif)</label><textarea id="note" name="note" rows="2" maxlength="500" placeholder="Ex : appelez-moi en arrivant"></textarea>
+<div class="total" id="total"></div>
+<button class="btn send" id="go">Confirmer ma commande</button>
+<div id="msg" role="status"></div>
+</form></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const URL_SB="https://oewzqbczskhddoziwjuk.supabase.co",CLE="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ld3pxYmN6c2toZGRveml3anVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5Mzg5MjMsImV4cCI6MjExMzUxNDkyM30.3BJ5h2tZ-S8d6WeKhymJWCaMbNt3UxSxy17svYPNNXE",PRIX=13000,PRODUIT="Sacoche Homme";
+const car=document.getElementById("car"),dots=document.getElementById("dots"),N=car.children.length;let cur=0;
+for(let i=0;i<N;i++)dots.appendChild(document.createElement("i"));
+const mark=()=>{cur=Math.round(car.scrollLeft/car.clientWidth);[...dots.children].forEach((d,i)=>d.classList.toggle("on",i==cur))};
+car.addEventListener("scroll",mark);mark();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>car.scrollTo({left:((cur+1)%N)*car.clientWidth,behavior:"smooth"}),4000);
+const $=id=>document.getElementById(id),ov=$("overlay"),f=$("f");
+$("openBtn").onclick=()=>ov.classList.add("show");$("closeBtn").onclick=()=>ov.classList.remove("show");
+ov.onclick=e=>{if(e.target===ov)ov.classList.remove("show")};
+const qte=()=>[...f.querySelectorAll("[data-v]")].reduce((s,i)=>s+(parseInt(i.value)||0),0);
+function calc(){const q=qte();$("total").innerHTML=`Quantité totale : ${q}<br>Livraison : 0 FCFA<br>À payer à la livraison : <b>${(q*PRIX).toLocaleString("fr-FR")} FCFA</b>`}
+f.oninput=calc;calc();
+document.documentElement.classList.add("js");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vu");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>{const p=el.parentElement;el.style.transitionDelay=p.classList.contains("benef")?[...p.children].indexOf(el)*90+"ms":"0ms";io.observe(el)});
+document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{$("qn").value=b.dataset.n;$("qm").value=b.dataset.m;calc();ov.classList.add("show")});
+f.onsubmit=async e=>{e.preventDefault();const m=$("msg");m.className="";
+if(!qte()){m.className="err";m.textContent="Choisissez au moins une pochette.";return}
+const b=$("go");b.disabled=true;m.textContent="Envoi en cours…";
+try{const d=Object.fromEntries(new FormData(f)),v={};f.querySelectorAll("[data-v]").forEach(i=>{const n=parseInt(i.value)||0;if(n)v[i.dataset.v]=n});d.variantes=v;d.produit=PRODUIT;
+const{error}=await supabase.createClient(URL_SB,CLE).from("commandes").insert(d);if(error)throw error;
+f.reset();calc();m.textContent="Votre commande a été enregistrée avec succès ! Prestige Store vous contactera pour confirmer les détails de votre livraison. Merci pour votre confiance."}
+catch(x){m.className="err";m.textContent="La commande n'a pas été envoyée. Vérifiez votre connexion et réessayez."}
+b.disabled=false};
+</script></body></html>
